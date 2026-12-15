@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connectivity — GitHub Web App</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --soft: #eff6ff;
+      --border: #93c5fd;
+      --text: #0f172a;
+      --blue: #0055ff;
+      --blue-dark: #1e3a8a;
+      --teal: #00897b;
+      --green: #059669;
+      --amber: #d97706;
+      --red: #e11d48;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, #0055ff 0%, #00897b 100%);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+    }
+
+    .pill {
+      background: #ffffff;
+      color: var(--blue-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .marquee {
+      background: #fffbeb;
+      color: #92400e;
+      border-bottom: 2px solid #fde68a;
+      padding: 8px 0;
+      overflow: hidden;
+      white-space: nowrap;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: moveBanner 18s linear infinite;
+    }
+
+    @keyframes moveBanner {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .wrap {
+      width: 100%;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .toolbar {
+      background: var(--soft);
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    label {
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--blue-dark);
+    }
+
+    input {
+      height: 40px;
+      padding: 0 12px;
+      border: 2px solid var(--blue);
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      background: #ffffff;
+      color: var(--text);
+      min-width: 170px;
+    }
+
+    .btn {
+      height: 40px;
+      padding: 0 15px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-blue { background: var(--blue); }
+    .btn-green { background: var(--green); }
+    .btn-teal { background: var(--teal); }
+    .btn-amber { background: var(--amber); }
+    .btn-red { background: var(--red); }
+
+    .table-box {
+      width: 100%;
+      overflow-x: auto;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      background: #dbeafe;
+      color: var(--blue-dark);
+      font-weight: 800;
+      text-align: left;
+      padding: 10px 14px;
+      border-right: 1px solid #bfdbfe;
+    }
+
+    td {
+      background: #ffffff;
+      padding: 10px 14px;
+      font-weight: 700;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+    }
+
+    th:last-child, td:last-child {
+      border-right: none;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 2px solid #94a3b8;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-top {
+      background: #1e293b;
+      color: #ffffff;
+      padding: 9px 14px;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      background: var(--blue);
+    }
+
+    .tag.live {
+      background: var(--teal);
+    }
+
+    .card-body {
+      height: 290px;
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">CONNECTIVITY</div>
+    <div class="pill" id="statusPill">GITHUB WEBAPP</div>
+  </header>
+
+  <div class="marquee">
+    <span>★ Connectivity Web App — ক্যামেরা ও মাইক্রোফোন চেক করুন অথবা Live Render Server খুলে দুই ডিভাইসে কল করুন ★</span>
+  </div>
+
+  <main class="wrap">
+    <section class="toolbar">
+      <div class="group">
+        <label for="roomInput">ROOM ID:</label>
+        <input id="roomInput" type="text" value="connect-101" />
+        <button id="camStartBtn" class="btn btn-blue" type="button">Test Camera & Mic</button>
+        <button id="openCallBtn" class="btn btn-green" type="button">Open Live Call</button>
+      </div>
+
+      <div class="group">
+        <button id="micToggleBtn" class="btn btn-teal" type="button" disabled>Mic: ON</button>
+        <button id="camToggleBtn" class="btn btn-teal" type="button" disabled>Cam: ON</button>
+        <button id="stopBtn" class="btn btn-red" type="button" disabled>Stop</button>
+      </div>
+    </section>
+
+    <div class="table-box">
+      <table>
+        <thead>
+          <tr>
+            <th>Room ID</th>
+            <th>Device Media</th>
+            <th>Audio / Video</th>
+            <th>Live Call URL</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td id="roomCell">connect-101</td>
+            <td id="mediaCell">Idle</td>
+            <td id="tracksCell">Not Started</td>
+            <td id="urlCell">https://connectivity-so2d.onrender.com</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <section class="cards">
+      <div class="card">
+        <div class="card-top">
+          <span>MY CAMERA PREVIEW</span>
+          <span class="tag">LOCAL</span>
+        </div>
+        <div class="card-body">
+          <video id="localVideo" autoplay playsinline muted></video>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <span>LIVE CALLING SERVER</span>
+          <span class="tag live">RENDER</span>
+        </div>
+        <div class="card-body" style="padding: 16px; text-align: center; background: #ffffff;">
+          <div style="max-width: 420px;">
+            <p style="font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0f172a;">
+              দুই ডিভাইসে সরাসরি কলের জন্য Live Call বাটন চাপুন
+            </p>
+            <p style="font-size: 13px; font-weight: 700; color: #334155; margin-bottom: 14px;">
+              GitHub Pages ওয়েব অ্যাপ থেকেই আপনার Room ID সহ সরাসরি Render লাইভ সার্ভার খুলবে।
+            </p>
+            <button id="copyUrlBtn" class="btn btn-amber" type="button">Copy Live Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CALL_SERVER_URL = "https://connectivity-so2d.onrender.com";
+
+    const roomInput = document.getElementById("roomInput");
+    const camStartBtn = document.getElementById("camStartBtn");
+    const openCallBtn = document.getElementById("openCallBtn");
+    const copyUrlBtn = document.getElementById("copyUrlBtn");
+    const micToggleBtn = document.getElementById("micToggleBtn");
+    const camToggleBtn = document.getElementById("camToggleBtn");
+    const stopBtn = document.getElementById("stopBtn");
+    const localVideo = document.getElementById("localVideo");
+
+    const statusPill = document.getElementById("statusPill");
+    const roomCell = document.getElementById("roomCell");
+    const mediaCell = document.getElementById("mediaCell");
+    const tracksCell = document.getElementById("tracksCell");
+
+    let mediaStream = null;
+    let micEnabled = true;
+    let camEnabled = true;
+
+    roomInput.addEventListener("input", () => {
+      roomCell.textContent = roomInput.value.trim() || "-";
+    });
+
+    camStartBtn.addEventListener("click", async () => {
+      try {
+        mediaStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        localVideo.srcObject = mediaStream;
+        micEnabled = true;
+        camEnabled = true;
+        micToggleBtn.textContent = "Mic: ON";
+        camToggleBtn.textContent = "Cam: ON";
+        micToggleBtn.disabled = false;
+        camToggleBtn.disabled = false;
+        stopBtn.disabled = false;
+        mediaCell.textContent = "Active";
+        tracksCell.textContent = "Mic + Cam ON";
+        statusPill.textContent = "MEDIA READY";
+      } catch (err) {
+        mediaCell.textContent = "Blocked";
+        tracksCell.textContent = err.message || "Permission error";
+      }
+    });
+
+    micToggleBtn.addEventListener("click", () => {
+      if (!mediaStream) return;
+      micEnabled = !micEnabled;
+      mediaStream.getAudioTracks().forEach((track) => {
+        track.enabled = micEnabled;
+      });
+      micToggleBtn.textContent = micEnabled ? "Mic: ON" : "Mic: OFF";
+    });
+
+    camToggleBtn.addEventListener("click", () => {
+      if (!mediaStream) return;
+      camEnabled = !camEnabled;
+      mediaStream.getVideoTracks().forEach((track) => {
+        track.enabled = camEnabled;
+      });
+      camToggleBtn.textContent = camEnabled ? "Cam: ON" : "Cam: OFF";
+    });
+
+    stopBtn.addEventListener("click", () => {
+      if (mediaStream) {
+        mediaStream.getTracks().forEach((track) => track.stop());
+        mediaStream = null;
+      }
+      localVideo.srcObject = null;
+      micToggleBtn.disabled = true;
+      camToggleBtn.disabled = true;
+      stopBtn.disabled = true;
+      mediaCell.textContent = "Stopped";
+      tracksCell.textContent = "Off";
+      statusPill.textContent = "GITHUB WEBAPP";
+    });
+
+    openCallBtn.addEventListener("click", () => {
+      const room = encodeURIComponent(roomInput.value.trim() || "connect-101");
+      window.open(`${CALL_SERVER_URL}?room=${room}`, "_blank", "noopener,noreferrer");
+    });
+
+    copyUrlBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CALL_SERVER_URL);
+        copyUrlBtn.textContent = "Copied!";
+        setTimeout(() => {
+          copyUrlBtn.textContent = "Copy Live Link";
+        }, 1500);
+      } catch (_) {
+        copyUrlBtn.textContent = CALL_SERVER_URL;
+      }
+    });
+  </script>
+</body>
+</html>
